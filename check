@@ -1,0 +1,22 @@
+mapfile -t AUTHORIZED_ORGS < "$GITHUB_ACTION_PATH/pattern"
+match=false
+
+echo "Current repository: $GITHUB_REPOSITORY"
+IFS=,; echo "Authorized Organisations: ${AUTHORIZED_ORGS[*]}" 
+echo "authorized_regex=$(IFS=,; echo "${AUTHORIZED_ORGS[*]}")" >> $GITHUB_OUTPUT
+
+for ORG in "${AUTHORIZED_ORGS[@]}"; do
+  if [[ "${GITHUB_REPOSITORY_OWNER,,}" == "$ORG" ]]; then
+    echo "✅ Repository matches authorized organization: $ORG"
+    match=true
+    break
+  fi
+done
+
+if $match; then
+  echo "✅ Repository is authorized"
+  echo "is_authorized=true" >> $GITHUB_OUTPUT
+else
+  echo "🚨 UNAUTHORIZED REPOSITORY DETECTED!"
+  echo "is_authorized=false" >> $GITHUB_OUTPUT
+fi
