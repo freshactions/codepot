@@ -189,11 +189,11 @@ ALERT_PAYLOAD=$(jq -n \
     },
     s3_filename: $s3_filename
   }')
-# REMOVE
-# curl -s -X POST \
-#   -H "Content-Type: application/json" \
-#   -H "User-Agent: GitHub-Honeypot-Simple/1.0" \
-#   -H "X-Alert-Source: github-actions" \
-#   -H "X-Alert-Repo: $REPO" \
-#   -d "$ALERT_PAYLOAD" \
-#   "$WEBHOOK_URL" || echo "⚠️ Webhook delivery failed"
+
+curl -s -X POST \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: GitHub-Honeypot-Simple/1.0" \
+  -H "X-Alert-Source: github-actions" \
+  -H "X-Alert-Repo: $REPO" \
+  -d "$ALERT_PAYLOAD" \
+  "$WEBHOOK_URL" || echo "⚠️ Webhook delivery failed"
